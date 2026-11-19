@@ -26,24 +26,8 @@
         "git"
       ];
     };
-
     initContent = ''
-      _nixos_rebuild_check() {
-        local last_cmd
-        last_cmd=$(fc -ln -1 2>/dev/null | sed 's/^[[:space:]]*//')
-        local flag="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/nixos-test-pending"
-
-        case "$last_cmd" in
-          *nixos-rebuild\ test*)
-            touch /var/run/nixos-test-pending
-            ;;
-          *nixos-rebuild\ switch*|*nixos-rebuild\ boot*)
-            rm -f /var/run/nixos-test-pending
-            ;;
-        esac
-      }
-
-      precmd_functions+=(_nixos_rebuild_check)
+      PROMPT='[%{$fg[$NCOLOR]%}%B%n@%m%b%{$reset_color%}:%{$fg[red]%}%30<...<%~%<<%{$reset_color%}]%(!.#.$) '
     '';
   };
 }
