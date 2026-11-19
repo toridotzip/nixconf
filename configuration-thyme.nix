@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports =
@@ -6,19 +6,14 @@
       ./hardware-configuration-thyme.nix
       ./modules/thyme/dnsmasq.nix
       ./modules/thyme/caddy.nix
-      ./docker/navidrome.nix
-      ./docker/jellyfin.nix
-      ./docker/thelounge.nix
-      ./modules/thyme/paperless.nix
-      ./modules/thyme/calibre.nix
+      # ./docker/thelounge.nix
+      # ./modules/thyme/paperless.nix
+      # ./modules/thyme/calibre.nix
       ./modules/thyme/homeassistant.nix
+      # ./modules/thyme/syncthing.nix
+      # ./modules/thyme/navidrome.nix
+      ./modules/thyme/jellyfin.nix
     ];
-
-  age.secrets.syncthing-gui-thyme = {
-    file = ./secrets/syncthing-gui-thyme.age;
-    owner = "etcvi";
-    mode = "400";
-  };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -57,7 +52,6 @@
         8384  # Syncthing GUI
         22000 # Syncthing data
         28981 # Paperless
-        5000  # Dufs
         8080  # Calibre
       ];
       allowedUDPPorts = [
@@ -96,16 +90,22 @@
     ];
   };
 
-  users.users.etcvi = {
-    isNormalUser = true;
-    description = "etcvi";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
-    shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5nhuAaiJnqwZbZcBGUxaS1ttG/5u9/0MBf01vFisc9 Riley@Parsley"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJhW2kgom8HVqLBUhpQGwxrCKxccbiLgNLoqZA5Kse/ etcvi@chervil"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIISnqAIMcrE38HLDFP8zM7QKQ0PA91RSVuxZj9SCAn+E rosemary"
-    ];
+  users.users = {
+    etcvi = {
+      isNormalUser = true;
+      description = "etcvi";
+      extraGroups = [ "networkmanager" "wheel" "docker" "media" ];
+      shell = pkgs.zsh;
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5nhuAaiJnqwZbZcBGUxaS1ttG/5u9/0MBf01vFisc9 Riley@Parsley"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJhW2kgom8HVqLBUhpQGwxrCKxccbiLgNLoqZA5Kse/ etcvi@chervil"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIISnqAIMcrE38HLDFP8zM7QKQ0PA91RSVuxZj9SCAn+E rosemary"
+      ];
+    };
+    navidrome.extraGroups = [ "media" ];
+    syncthing.extraGroups = [ "media" ];
+    jellyfin.extraGroups = [ "media" ];
+    calibre-server.extraGroups = [ "media" ];
   };
 
   programs.zsh.enable = true;
@@ -135,6 +135,7 @@
     compose2nix
     tailscale
     figlet
+    goaccess
   ];
 
   virtualisation.docker = {
@@ -189,46 +190,6 @@
     ];
   };
 
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    guiAddress = "0.0.0.0:8384";
-    guiPasswordFile = config.age.secrets.syncthing-gui-thyme.path;
-    user = "etcvi";
-    configDir = "/home/etcvi/syncthing/config";
-    dataDir = "/home/etcvi/syncthing/data";
-    settings = {
-      devices = {
-        "Parsley" = { id = "5JQVYOL-TIFMM2A-RABDUVG-QYKVFSF-HR6ZXKN-MWALM3B-AUGAWQG-WQABUAN"; };
-        "Chervil" = { id = "3HM3JJW-HMTIBPJ-CVT5QFT-HT3GBTF-YNS3ZR6-27BC7SC-FD7B5W4-3TIQ4Q3"; };
-        "Rosemary" = { id = "6ESAEBR-TMM5AGD-HYFDQCM-TJBWIL2-WIAAD4F-OVB2SYP-CZ63RU2-HFMP3QB"; };
-      };
-      folders = {
-        "music" = {
-          id = "xgmme-mfyey";
-          path = "/mnt/media/music";
-          type = "receiveonly";
-          devices = [ "Parsley" ];
-          ignorePerms = true;
-        };
-        "calibre" = {
-          id = "jewod-t7g2z";
-          path = "/mnt/media/books/calibre";
-          type = "receiveonly";
-          devices = [ "Parsley" "Chervil" ];
-          ignorePerms = true;
-        };
-        "notes" = {
-          id = "9y4fj-nqhtg";
-          path = "/mnt/media/notes";
-          type = "receiveonly";
-          devices = [ "Parsley" "Chervil" "Rosemary" ];
-          ignorePerms = true;
-        };
-      };
-    };
-  };
-  
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "server";
@@ -237,6 +198,12 @@
       "--accept-dns=false"
       "--advertise-tags=tag:dns"
     ];
+  };
+
+  systemd.services = {
+    jellyfin.unitConfig.RequiresMountsFor = [ "/mnt/extdisk/" ];
+    navidrome.unitConfig.RequiresMountsFor = [ "/mnt/extdisk/" ];
+    calibre-server.unitConfig.RequiresMountsFor = [ "/mnt/extdisk/" ];
   };
 
   nix.settings = {

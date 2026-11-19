@@ -3,10 +3,10 @@
 {
   services.calibre-server = {
     enable = true;
-    libraries = [ "/mnt/media/books/calibre" ];
+    libraries = [ "/mnt/extdisk/books/" ];
     port = 8080;
-    user = "etcvi";
-    group = "users";
+    user = "calibre-server";
+    group = "media";
     extraFlags = [ ];
   };
 
@@ -23,7 +23,7 @@
     description = "calibre library folder watcher";
     wantedBy = [ "multi-user.target" ];
     pathConfig = {
-      PathModified = "/mnt/media/books/calibre/";
+      PathModified = "/mnt/extdisk/books/";
       Unit = "calibre-library-restart.service";
     };
   };

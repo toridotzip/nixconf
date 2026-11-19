@@ -1,11 +1,11 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   services.paperless = {
     enable = true;
     dataDir = "/var/lib/paperless";
-    mediaDir = "/mnt/media/documents/media";
-    consumptionDir = "/mnt/media/documents/consume";
+    mediaDir = "/mnt/extdisk/documents/media/";
+    consumptionDir = "/mnt/extdisk/documents/consume/";
     consumptionDirIsPublic = true;
     address = "0.0.0.0";
     port = 28981;
