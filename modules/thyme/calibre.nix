@@ -6,7 +6,7 @@
     libraries = [ "/mnt/extdisk/books/" ];
     port = 8080;
     user = "calibre-server";
-    group = "media";
+    group = "calibre-server";
     extraFlags = [ ];
   };
 

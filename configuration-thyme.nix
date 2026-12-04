@@ -1,18 +1,17 @@
 { pkgs, ... }:
 
 {
-  imports =
-    [
+  imports = [
       ./hardware-configuration-thyme.nix
-      ./modules/thyme/dnsmasq.nix
+  #   ./modules/thyme/dnsmasq.nix
       ./modules/thyme/caddy.nix
-      # ./docker/thelounge.nix
-      # ./modules/thyme/paperless.nix
-      # ./modules/thyme/calibre.nix
+      ./modules/thyme/paperless.nix
+      ./modules/thyme/calibre.nix
       ./modules/thyme/homeassistant.nix
-      # ./modules/thyme/syncthing.nix
-      # ./modules/thyme/navidrome.nix
+      ./modules/thyme/syncthing.nix
+      ./modules/thyme/navidrome.nix
       ./modules/thyme/jellyfin.nix
+      ./modules/thyme/thelounge.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -53,9 +52,14 @@
         22000 # Syncthing data
         28981 # Paperless
         8080  # Calibre
+        8096  # Jellyfin http
+        8920  # Jellyfin https
+        4533  # Navidrome
+        9000  # TheLounge
       ];
       allowedUDPPorts = [
         21027 # Syncthing discovery
+        7359  # Jellyfin discovery
       ];
     };
   };
@@ -102,11 +106,12 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIISnqAIMcrE38HLDFP8zM7QKQ0PA91RSVuxZj9SCAn+E rosemary"
       ];
     };
-    navidrome.extraGroups = [ "media" ];
-    syncthing.extraGroups = [ "media" ];
     jellyfin.extraGroups = [ "media" ];
+    navidrome.extraGroups = [ "media" ];
     calibre-server.extraGroups = [ "media" ];
   };
+
+  users.groups.media = {};
 
   programs.zsh.enable = true;
 
@@ -132,10 +137,11 @@
     wget
     nano
     git
-    compose2nix
     tailscale
     figlet
-    goaccess
+    cryptsetup
+    fzf
+    ripgrep
   ];
 
   virtualisation.docker = {
@@ -153,14 +159,21 @@
         command = "cat /etc/nixos/resources/banner.txt";
       };
       uptime = { prefix = "Uptime"; };
-      last_login = { etcvi = 2; };
-      docker = {
-        "/jellyfin" = "jellyfin";
-        "/thelounge" = "irc";
+      service_status = {
+        Jellyfin = "jellyfin";
+        Navidrome = "navidrome";
+        "Home Assistant" = "home-assistant";
+        Paperless = "paperless-web";
+        Calibre = "calibre-server";
+        "The Lounge" = "thelounge";
       };
+      user_service_status = {
+        Syncthing = "syncthing";
+      };
+      last_login = { etcvi = 2; };
       filesystems = {
         root = "/";
-        media = "/mnt/media";
+        ext = "/mnt/extdisk/";
       };
       fail_2_ban = {
         jails = ["sshd"];

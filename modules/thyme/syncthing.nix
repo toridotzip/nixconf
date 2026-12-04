@@ -2,12 +2,14 @@
 
 {
   age.secrets.syncthing-gui-thyme = {
-    file = ./secrets/syncthing-gui-thyme.age;
+    file = ../../secrets/syncthing-gui-thyme.age;
     owner = "etcvi";
     mode = "400";
   };
 
- services.syncthing = {
+  systemd.services.syncthing.serviceConfig.UMask = "0002";
+
+  services.syncthing = {
     enable = true;
     openDefaultPorts = true;
     guiAddress = "0.0.0.0:8384";
