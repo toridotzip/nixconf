@@ -1,6 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
+  unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+
   inherit (pkgs) vscode-extensions vscode-utils vscode-with-extensions;
 
   aura-theme = vscode-utils.extensionFromVscodeMarketplace {
@@ -8,6 +13,13 @@ let
     publisher = "daltonmenezes";
     version = "2.1.2";
     sha256 = "sha256-r6pPpvJ1AZsM0RYF+xHsZ4b4QTszN+wELr1SENsUDFA=";
+  };
+
+  pyrokai = vscode-utils.extensionFromVscodeMarketplace {
+    name = "pyrokai";
+    publisher = "Patrickpowers";
+    version = "1.0.0";
+    sha256 = "sha256-tHKBJMIpsRxIbthYi7rWq1CfEONFGRiwtqguvBcHu7c=";
   };
 
   symbols = vscode-utils.extensionFromVscodeMarketplace {
@@ -53,9 +65,9 @@ let
   };
 
   vscode = vscode-with-extensions.override {
-    vscodeExtensions = with vscode-extensions;
-      [
+    vscodeExtensions = with vscode-extensions; [
         aura-theme
+        pyrokai
     	  symbols
 	      p5-2-vscode
         yarn-spinner
@@ -74,7 +86,7 @@ let
         firefox-devtools.vscode-firefox-debug
 	      ritwickdey.liveserver
 	      bradlc.vscode-tailwindcss
-        vue.volar
+        unstable.vscode-extensions.vue.volar
         formulahendry.auto-close-tag
         # --- python ---
         ms-python.python
