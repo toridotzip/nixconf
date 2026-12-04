@@ -30,4 +30,10 @@
       PROMPT='[%{$fg[$NCOLOR]%}%B%n@%m%b%{$reset_color%}:%{$fg[red]%}%30<...<%~%<<%{$reset_color%}]%(!.#.$) '
     '';
   };
+
+  programs.pay-respects = {
+    enable = true;
+    options = [ "--alias" "fuck" ];
+    enableZshIntegration = true;
+  };
 }
