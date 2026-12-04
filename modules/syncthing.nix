@@ -22,12 +22,12 @@
       };
       folders = {
         "Notes" = {
-          id = "syrzc-h3xcd";
+          id = "9y4fj-nqhtg";
           path = "/home/etcvi/Documents/notes";
           devices = [ "Parsley" "Rosemary" "Thyme" ];
         };
         "calibre" = {
-          id = "sjyng-fszvr";
+          id = "jewod-t7g2z";
           path = "/home/etcvi/Documents/calibre";
           type = "sendreceive";
           devices = [ "Thyme" ];
