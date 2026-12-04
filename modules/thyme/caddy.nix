@@ -1,44 +1,48 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   services.caddy = {
     enable = true;
+    virtualHosts = {
+      ":9010" = {
+        listenAddresses = [ "100.102.19.110" ];
+        extraConfig = ''
+          @upload {
+            method GET HEAD
+            path_regexp ^/uploads/[0-9a-f]{16}(/[^/]*)?$
+          }
 
-    configFile = pkgs.writeText "Caddyfile" ''
-      paperless.etcvi.lan {
-        bind 0.0.0.0 [::]
-        tls internal
-        reverse_proxy localhost:28981
-      }
-      irc.etcvi.lan {
-        bind 0.0.0.0 [::]
-        tls internal
-        reverse_proxy localhost:9000
-      }
-      jelly.etcvi.lan {
-        bind 0.0.0.0 [::]
-        tls internal
-        reverse_proxy localhost:8096
-      }
-      navi.etcvi.lan {
-        bind 0.0.0.0 [::]
-        tls internal
-        reverse_proxy localhost:4533
-      }
-    '';
+          handle @upload {
+            reverse_proxy 127.0.0.1:9000 {
+              @image {
+                header Content-Type image/png*
+                header Content-Type image/jpeg*
+                header Content-Type image/gif*
+                header Content-Type image/webp*
+              }
+              handle_response @image {
+                header X-Content-Type-Options nosniff
+                copy_response
+              }
+              handle_response {
+                respond 404
+              }
+            }
+          }
+
+          handle {
+            respond 404
+          }
+        '';
+      };
+    };
   };
 
   networking.firewall = {
     interfaces = {
       "tailscale0" = {
-        allowedTCPPorts = [ 80 443 ];
+        allowedTCPPorts = [ 9010 ];
       };
     };
-    extraCommands = ''
-      iptables -A nixos-fw -p tcp --dport 80 -s 192.168.42.0/24 -j nixos-fw-accept
-      iptables -A nixos-fw -p tcp --dport 443 -s 192.168.42.0/24 -j nixos-fw-accept
-      ip6tables -A nixos-fw -i enp1s0 -p tcp --dport 80 -j nixos-fw-accept
-      ip6tables -A nixos-fw -i enp1s0 -p tcp --dport 443 -j nixos-fw-accept
-    '';
   };
 }
