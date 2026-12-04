@@ -148,12 +148,11 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.etcvi = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "video" "disk" "wireshark" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "disk" "wireshark" "audio" ];
     packages = (with pkgs; [ 
       obsidian
       rawtherapee
       signal-desktop
-      feishin
       zotero
       poppler-utils
       steghide
@@ -161,9 +160,7 @@
       imagemagick
       ffmpeg
       zathura
-      apt-offline
       rns
-      gimp
       sunsetr
       appimage-run
       calibre
@@ -218,13 +215,14 @@
     lshw
     xdg-utils
     p7zip
-    chromium
+    ungoogled-chromium
     wl-clipboard
     nodejs
     nix-search-cli
     sshfs
     pandoc
     polkit_gnome
+    bat
   ];
 
   programs.ssh.startAgent = true;
@@ -310,9 +308,16 @@
 
   services.tailscale.enable = true;
   
-  security.pam.services = { 
-    hyprlock = {};
-    sway.enableGnomeKeyring = true;
+  security.pam = {
+    services = { 
+      hyprlock = {};
+      sway.enableGnomeKeyring = true;
+    };
+    loginLimits = [
+      { domain = "@audio"; item = "memlock"; type = "-"; value = "unlimited"; }
+      { domain = "@audio"; item = "rtprio"; type = "-"; value = "95"; }
+      { domain = "@audio"; item = "nice"; type = "-"; value = "-19"; }
+    ];
   };
 
   services.udisks2.enable = true;
