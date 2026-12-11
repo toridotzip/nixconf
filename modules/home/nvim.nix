@@ -9,6 +9,28 @@ let
       sha256 = "sha256-mIws/mbNsaevFfDSAj6n4qGVd8ZDPIsHkxY8Vpam7fM=";
     } + "/packages/neovim";
   };
+
+  strudel-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "strudel-nvim";
+    version = "0-unstable-2026-04-10";
+    src = pkgs.fetchFromGitHub {
+      owner = "gruvw";
+      repo = "strudel.nvim";
+      rev = "3a7e62c9048a318281328ad08d6269e50b884cd3";
+      sha256 = "sha256-qMcZYfQQiFWc+4gie4HncyL5+WJl3ojy+zB1dXlCrgA=";
+    };
+    npmDeps = pkgs.fetchNpmDeps {
+      src = pkgs.fetchFromGitHub {
+        owner = "gruvw";
+        repo = "strudel.nvim";
+        rev = "3a7e62c9048a318281328ad08d6269e50b884cd3";
+        sha256 = "sha256-qMcZYfQQiFWc+4gie4HncyL5+WJl3ojy+zB1dXlCrgA=";
+      };
+      hash = "sha256-HF8mZImw3Q5m6x5sw3fMDpw3uC7LViyDvPNyCY4Vt4U=";
+    };
+    nativeBuildInputs = [ pkgs.nodejs pkgs.npmHooks.npmConfigHook ];
+    env.PUPPETEER_SKIP_DOWNLOAD = "1";
+  };
   
   flakePath = "${config.home.homeDirectory}/nixconf";
 in
@@ -24,6 +46,8 @@ in
     extraPackages = with pkgs; [
       wl-clipboard
       nixd
+      nodejs
+      chromium
     ];
     extraConfig = ''
       set number 
@@ -248,6 +272,11 @@ in
         },
       })
 
+      -- Strudel.nvim
+      require("strudel").setup({
+        browser_exec_path = "${pkgs.chromium}/bin/chromium",
+      })
+
       -- Clipboard config
       vim.opt.clipboard = "unnamedplus"
 
@@ -294,6 +323,7 @@ in
       
       # Formatting
       vim-prettier
+      strudel-nvim
       
       # Treesitter
       (nvim-treesitter.withPlugins (
@@ -312,5 +342,6 @@ in
     zk
     marksman
     nixd
+    wl-clipboard
   ];
 }

@@ -216,7 +216,6 @@
     xdg-utils
     p7zip
     ungoogled-chromium
-    wl-clipboard
     nodejs
     nix-search-cli
     sshfs

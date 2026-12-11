@@ -64,6 +64,13 @@ let
     sha256 = "sha256-Z9lOIExpQndTG16HznLVCfU7JcxdW5qpG5HBg6U9CVI=";
   };
 
+  strudel = vscode-utils.extensionFromVscodeMarketplace {
+    name = "strudelvs";
+    publisher = "cmillsdev";
+    version = "2.1.0";
+    sha256 = "sha256-wBX3ByaWLoG8prKKZRlOlnlMPQM1ZGyQwMG7fwjzRCM=";
+  };
+
   vscode = vscode-with-extensions.override {
     vscodeExtensions = with vscode-extensions; [
         aura-theme
@@ -73,6 +80,7 @@ let
         yarn-spinner
         vue-snippets
         textual-syntax-highlighter
+        strudel
         # --- in pkgs ---
         ## --- gen ---
         ms-vscode-remote.remote-ssh
