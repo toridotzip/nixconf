@@ -89,11 +89,6 @@
   security.pki.caCertificateBlacklist = [
     # CVE-2026-111943
     "Comodo AAA Services root"
-    # https://hg-edge.mozilla.org/projects/nss/rev/26d38a0c3fb81e7fb2acedbaf4c42dd21dce0517
-    "emSign ECC Root CA - G3"
-    # https://hg-edge.mozilla.org/projects/nss/rev/8159223c48ceeb1273a1915bca95a517294ab0e0
-    "emSign Root CA - C1"
-    "emSign ECC Root CA - C3"
   ];
  
   programs.captive-browser = {
@@ -153,7 +148,6 @@
       obsidian
       rawtherapee
       signal-desktop
-      zotero
       poppler-utils
       steghide
       vlc
@@ -167,10 +161,10 @@
       nix-output-monitor
       android-tools
       bitwarden-desktop
-      (pkgs.texlive.combine {
-        inherit (pkgs.texlive) 
-          scheme-small titlesec; 
-      })
+      (pkgs.texliveSmall.withPackages (tl: with tl; [
+        scheme-small
+        titlesec
+      ]))
     ]);
   };
 
@@ -292,7 +286,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
   };
 
@@ -302,7 +295,7 @@
 
   services.mullvad-vpn = {
     enable = true;
-    package = pkgs.mullvad-vpn;
+    gui.enable = true;
   };
 
   services.tailscale.enable = true;
