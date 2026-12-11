@@ -19,6 +19,7 @@
                 header Content-Type image/jpeg*
                 header Content-Type image/gif*
                 header Content-Type image/webp*
+                header Content-Type video/mp4*
               }
               handle_response @image {
                 header X-Content-Type-Options nosniff

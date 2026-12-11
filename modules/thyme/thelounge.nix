@@ -22,11 +22,11 @@ in
     enable = true;
     extraConfig = {
       prefetch = true;
-      prefetchMaxImageSize = "5120";
+      prefetchMaxImageSize = "20480";
       leaveMessage = "bye :)";
       fileUpload = {
         enable = true;
-        maxFileSize = 10240;
+        maxFileSize = 51200;
         baseUrl = "https://bark.rye.onl";
       };
     };
