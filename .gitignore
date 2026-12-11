@@ -1,0 +1,9 @@
+# Ignore build outputs from performing a nix-build
+result
+result-*
+
+# Ignore automatically generated direnv output
+.direnv
+
+# Ignore NixOS interactive test driver history
+**/.nixos-test-history

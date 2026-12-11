@@ -118,22 +118,29 @@
 
   programs.swayimg = {
     enable = true;
-    settings = {
-      general = {
-        size = "fullscreen";
-      };
-      viewer = {
-        window = "#00000099";
-        scale = "fit";
-        antialiasing = "box";
-      };
-      gallery = {
-        selected_scale = "1,200";
-      };
-      "keys.viewer" = {
-        "Delete" = ''exec trash-put "%"; skip_file'';
-      };
-    };
+    initLua = ''
+      -- General
+      swayimg.fullscreen = true
+
+      -- Viewer
+      swayimg.viewer.set_window_background(0x00000099)
+      swayimg.viewer.default_scale = "fit";
+      swayimg.antialiasing = true
+      swayimg.antialiasing_filter = "box"
+
+      -- Gallery
+      swayimg.gallery.selected_scale = 1.2
+
+      -- Keybinds
+      swayimg.viewer.on_key("Delete", function()
+        local img = swayimg.viewer.get_image()
+        if img then
+          os.execute("trash-put \"" .. img.path .. "\"")
+          swayimg.imagelist.remove(img.path)
+          swayimg.viewer.open("next")
+        end
+      end)
+    '';
   };
 
   services.gnome-keyring = {
