@@ -46,4 +46,7 @@
       };
     };
   };
+
+  # Restart Caddy on failure, f.e. if tailscale ip doesn't exist yet
+  systemd.services.caddy.serviceConfig = { Restart = "on-failure"; RestartSec = "5s"; };
 }
