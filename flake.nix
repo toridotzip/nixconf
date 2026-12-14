@@ -7,7 +7,7 @@
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nur.url = "github:nix-community/NUR";
-    nixpkgs-hass.url = "github:NixOS/nixpgs/nixos-unstable-small";
+    nixpkgs-hass.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 
     agenix = {
       url = "github:ryantm/agenix";

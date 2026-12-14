@@ -78,6 +78,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-hass": {
+      "locked": {
+        "lastModified": 1797223575,
+        "narHash": "sha256-kXjBohkbcz6aBCk43wU2CrCVwp7RJqLMkkSb2QxD/cQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f56b7191d809249788d7f197f635b2526b860bca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1796840808,
@@ -134,6 +150,7 @@
         "agenix": "agenix",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-hass": "nixpkgs-hass",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nur": "nur"
       }
