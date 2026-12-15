@@ -124,6 +124,8 @@
     "Comodo AAA Services root"
   ];
 
+  age.identityPaths = [ "/var/lib/agenix/thyme.txt" ];
+
   # --- Packages ---
 
   nixpkgs.config.allowUnfree = true;
@@ -137,6 +139,7 @@
     cryptsetup
     fzf
     ripgrep
+    nix-search-cli
   ];
 
   virtualisation.docker = {
