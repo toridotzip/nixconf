@@ -11,7 +11,7 @@
     ./modules/home/rofi/rofi.nix
     ./modules/home/nvim.nix
     ./modules/home/librewolf.nix
-    ./modules/home/neomutt.nix
+    # ./modules/home/neomutt.nix
     ./modules/home/waypaper.nix
     ./modules/home/yazi.nix
     ./modules/home/zathura.nix

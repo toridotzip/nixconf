@@ -169,7 +169,7 @@
   };
 
   age = {
-    identityPaths = [ "/home/etcvi/.ssh/etcvi" ];
+    identityPaths = [ "/var/lib/agenix/chervil.txt" ];
   };
 
   # --- Packages ---
