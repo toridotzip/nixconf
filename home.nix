@@ -3,7 +3,6 @@
 
 {
   imports = [ 
-    ./modules/home/secrets.nix
     ./modules/home/shell.nix
     ./modules/home/sway.nix 
     ./modules/home/waybar.nix
